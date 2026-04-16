@@ -43,3 +43,90 @@ Você deve criar do zero o CRUD completo para a entidade **Produto**, seguindo r
 * [ ] Separação correta de responsabilidades entre as camadas.
 * [ ] Uso adequado dos métodos HTTP (GET, POST, PUT, DELETE).
 * [ ] Implementação correta dos Mappers sem expor a Entidade no Controller.
+
+---
+Exercicio pratico 16/04/2026
+
+Com base no que já foi desenvolvido para a entidade , implemente agora o módulo de seguindo o mesmo padrão arquitetural do projeto.
+
+https://github.com/JonasBernardino/supermercado
+
+Objetivo
+
+Criar a funcionalidade completa de , aplicando os conceitos vistos em aula sobre:
+entidade JPA;
+DTO de entrada e saída;
+mapper;
+repository;
+service;
+validação com @Valid;
+tratamento de exceções;
+organização em camadas.
+
+
+Requisitos do exercício
+
+Você deverá criar a estrutura completa para , contendo no mínimo:
+1. Entidade
+
+Criar a entidade ProdutoEntity com os seguintes atributos:
+id
+nome
+descricao
+preco
+quantidadeEstoque
+status
+
+2. DTOs
+
+Criar:
+ProdutoRequestRecord
+ProdutoResponseRecord
+O DTO de entrada deve utilizar validações com Bean Validation, como por exemplo:
+nome obrigatório;
+descrição obrigatória;
+preço maior que zero;
+quantidade em estoque não negativa;
+status obrigatório.
+
+3. Mapper
+
+Criar a classe ProdutoMapperRecord para:
+converter ProdutoRequestRecord em ProdutoEntity;
+converter ProdutoEntity em ProdutoResponseRecord;
+converter lista de entidades em lista de response.
+
+4. Repository
+
+Criar o ProdutoRepository utilizando Spring Data JPA.
+
+Também adicione pelo menos uma verificação de negócio, por exemplo:
+verificar se já existe produto com o mesmo nome.
+
+5. Service
+
+Criar o ProdutoService com os métodos:
+cadastrar produto;
+listar produtos;
+buscar produto por id;
+atualizar produto;
+remover produto.
+
+6. Exceptions
+
+Implementar o tratamento de exceções seguindo o padrão já existente no projeto.
+
+Você deve utilizar:
+exceção para recurso não encontrado;
+exceção de regra de negócio, se necessário;
+tratamento global no GlobalExceptionHandler.
+
+
+7. Validação
+
+Utilizar @Valid no controller para validar os dados recebidos no cadastro e atualização.
+
+Regras mínimas esperadas
+Não permitir cadastro de produto com dados inválidos;
+Não permitir busca ou atualização de produto inexistente sem tratamento adequado;
+Não permitir cadastro de produto com nome duplicado, caso essa regra seja implementada.
