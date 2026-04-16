@@ -1,4 +1,4 @@
-package com.jb.supermercado.config.exception.response;
+package com.jb.supermercado.exception.response;
 
 import java.util.Map;
 

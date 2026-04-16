@@ -1,8 +1,10 @@
 package com.jb.supermercado.internal.produto.controller;
 
+
 import com.jb.supermercado.internal.produto.dto.ProdutoRequestRecord;
 import com.jb.supermercado.internal.produto.dto.ProdutoResponseRecord;
 import com.jb.supermercado.internal.produto.service.ProdutoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -30,13 +32,13 @@ public class ProdutoController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> cadastrar(@RequestBody ProdutoRequestRecord produtoRequest) {
+    public ResponseEntity<Void> cadastrar(@Valid @RequestBody ProdutoRequestRecord produtoRequest) {
         this.produtoService.cadastrarProduto(produtoRequest);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> atualizar(@PathVariable Long id, @RequestBody ProdutoRequestRecord produtoRequest) {
+    public ResponseEntity<Void> atualizar(@PathVariable Long id, @Valid @RequestBody ProdutoRequestRecord produtoRequest) {
         this.produtoService.atualizarProduto(id, produtoRequest);
         return ResponseEntity.noContent().build();
     }

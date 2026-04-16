@@ -1,9 +1,9 @@
-package com.jb.supermercado.config.exception.handler;
+package com.jb.supermercado.exception.handler;
 
-import com.jb.supermercado.config.exception.BusinessException;
-import com.jb.supermercado.config.exception.RecursoNaoEncontradoException;
-import com.jb.supermercado.config.exception.response.ErroPadraoResponse;
-import com.jb.supermercado.config.exception.response.ErroValidacaoResponse;
+import com.jb.supermercado.exception.BusinessException;
+import com.jb.supermercado.exception.RecursoNaoEncontradoException;
+import com.jb.supermercado.exception.response.ErroPadraoResponse;
+import com.jb.supermercado.exception.response.ErroValidacaoResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

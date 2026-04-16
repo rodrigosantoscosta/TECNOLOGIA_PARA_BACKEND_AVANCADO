@@ -1,4 +1,4 @@
-package com.jb.supermercado.config.exception;
+package com.jb.supermercado.exception;
 
 public class BusinessException extends RuntimeException {
     public BusinessException(String message) {

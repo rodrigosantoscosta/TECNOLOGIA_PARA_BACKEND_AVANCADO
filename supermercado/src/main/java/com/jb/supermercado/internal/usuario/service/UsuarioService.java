@@ -1,7 +1,7 @@
 package com.jb.supermercado.internal.usuario.service;
 
-import com.jb.supermercado.config.exception.BusinessException;
-import com.jb.supermercado.config.exception.RecursoNaoEncontradoException;
+import com.jb.supermercado.exception.BusinessException;
+import com.jb.supermercado.exception.RecursoNaoEncontradoException;
 import com.jb.supermercado.internal.usuario.dto.UsuarioRequestRecord;
 import com.jb.supermercado.internal.usuario.dto.UsuarioResponseRecord;
 import com.jb.supermercado.internal.usuario.entity.UsuarioEntity;

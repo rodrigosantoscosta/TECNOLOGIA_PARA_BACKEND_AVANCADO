@@ -1,5 +1,7 @@
 package com.jb.supermercado.internal.produto.mapper;
 
+
+
 import com.jb.supermercado.internal.produto.dto.ProdutoRequestRecord;
 import com.jb.supermercado.internal.produto.dto.ProdutoResponseRecord;
 import com.jb.supermercado.internal.produto.entity.ProdutoEntity;
@@ -12,9 +14,10 @@ public class ProdutoMapperRecord {
     public static ProdutoEntity requestParaEntidade(ProdutoRequestRecord produtoRequest) {
         ProdutoEntity produtoEntity = new ProdutoEntity();
         produtoEntity.setNome(produtoRequest.nome());
-        produtoEntity.setCodigoBarras(produtoRequest.codigoBarras());
+        produtoEntity.setDescricao(produtoRequest.descricao());
         produtoEntity.setPreco(produtoRequest.preco());
         produtoEntity.setQuantidadeEstoque(produtoRequest.quantidadeEstoque());
+        produtoEntity.setStatus(produtoRequest.status());
         return produtoEntity;
     }
 
@@ -22,9 +25,10 @@ public class ProdutoMapperRecord {
         return new ProdutoResponseRecord(
                 produtoEntity.getId(),
                 produtoEntity.getNome(),
-                produtoEntity.getCodigoBarras(),
+                produtoEntity.getDescricao(),
                 produtoEntity.getPreco(),
-                produtoEntity.getQuantidadeEstoque());
+                produtoEntity.getQuantidadeEstoque(),
+                produtoEntity.getStatus());
     }
 
     public static List<ProdutoResponseRecord> entidadeParaResponseRecordList(List<ProdutoEntity> produtoEntityList) {

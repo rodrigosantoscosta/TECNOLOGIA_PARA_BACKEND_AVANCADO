@@ -13,22 +13,24 @@ public class ProdutoEntity {
 
     private String nome;
 
-    @Column(unique = true)
-    private String codigoBarras;
+    private String descricao;
 
     private BigDecimal preco;
 
     private Integer quantidadeEstoque;
 
+    private String status;
+
     public ProdutoEntity() {
     }
 
-    public ProdutoEntity(Long id, String nome, String codigoBarras, BigDecimal preco, Integer quantidadeEstoque) {
+    public ProdutoEntity(Long id, String nome, String descricao, BigDecimal preco, Integer quantidadeEstoque, String status) {
         this.id = id;
         this.nome = nome;
-        this.codigoBarras = codigoBarras;
+        this.descricao = descricao;
         this.preco = preco;
         this.quantidadeEstoque = quantidadeEstoque;
+        this.status = status;
     }
 
     public Long getId() {
@@ -47,12 +49,12 @@ public class ProdutoEntity {
         this.nome = nome;
     }
 
-    public String getCodigoBarras() {
-        return codigoBarras;
+    public String getDescricao() {
+        return descricao;
     }
 
-    public void setCodigoBarras(String codigoBarras) {
-        this.codigoBarras = codigoBarras;
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 
     public BigDecimal getPreco() {
@@ -69,5 +71,13 @@ public class ProdutoEntity {
 
     public void setQuantidadeEstoque(Integer quantidadeEstoque) {
         this.quantidadeEstoque = quantidadeEstoque;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
